@@ -1,7 +1,8 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { AppWindow, Bell, Check, CircleUserRound, Save, Search } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
+import { Button } from "@/components/ui/button";
 import type { DockItem } from "@/components/DockNav";
 import { ProfileDialog } from "@/components/ProfileDialog";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -15,6 +16,12 @@ export function HeaderActions({
   workspaceOpen?: boolean;
   onWorkspaceToggle?: () => void;
 }) {
+  const navigate = useNavigate();
+  const workspaceClick = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (workspaceClick.current) clearTimeout(workspaceClick.current);
+  }, []);
+
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [saved, setSaved] = useState(false);
@@ -115,17 +122,31 @@ export function HeaderActions({
         <span className="absolute right-2.5 top-2.5 size-2 rounded-full bg-salmon ring-2 ring-background" />
       </Link>
 
-      <Link
-        to="/workspace"
+      <Button
+        variant="ghost"
+        size="icon"
         className="glass-icon header-workspace-btn"
         aria-label="Workspace"
-        title="Open Workspace"
-        onClick={() => {
+        title="Workspace"
+        aria-haspopup="dialog"
+        aria-expanded={workspaceOpen}
+        onClick={(event) => {
+          if (event.detail > 1) return;
+          if (workspaceClick.current) clearTimeout(workspaceClick.current);
+          workspaceClick.current = setTimeout(() => {
+            workspaceClick.current = null;
+            onWorkspaceToggle?.();
+          }, 300);
+        }}
+        onDoubleClick={() => {
+          if (workspaceClick.current) clearTimeout(workspaceClick.current);
+          workspaceClick.current = null;
           if (workspaceOpen) onWorkspaceToggle?.();
+          void navigate({ to: "/workspace" });
         }}
       >
         <AppWindow className="size-[18px]" />
-      </Link>
+      </Button>
 
       <button
         type="button"

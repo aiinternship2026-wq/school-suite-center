@@ -6,3 +6,5 @@
 - [ ] Full production verification: 22 source test failures remain; PDF/OCR needs a real statement for end-to-end checking.
 - [ ] Import existing browser-saved records; awaiting source export.
 - [ ] Publish after user review.
+
+- [x] Workspace button: single-click floating chat, double-click full page; verified shared messages and phone sizing.
