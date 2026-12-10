@@ -1825,7 +1825,7 @@ nav a { transition: background .25s, color .25s, border-color .25s; }
 .solvik :is(.admin-module, .finance-module, .academic-module) {
   color-scheme: dark;
   --color-scheme: dark;
-  --background: transparent;
+  --background: var(--popover);
   --foreground: oklch(0.97 0.006 20);
   --card: var(--surface-glass);
   --card-foreground: oklch(0.97 0.006 20);
@@ -2214,7 +2214,7 @@ nav a { transition: background .25s, color .25s, border-color .25s; }
   color-scheme: light;
   --color-scheme: light;
   --surface-glass: oklch(1 0 0 / 90%);
-  --background: transparent;
+  --background: var(--popover);
   --foreground: oklch(0.25 0.02 20);
   --card: var(--surface-glass);
   --card-foreground: oklch(0.25 0.02 20);
@@ -2409,7 +2409,7 @@ nav a { transition: background .25s, color .25s, border-color .25s; }
   overflow: hidden;
   border: 1px solid var(--glass-border);
   border-radius: 22px;
-  background: color-mix(in oklab, var(--background) 82%, transparent);
+  background: var(--popover);
   color: var(--foreground);
   box-shadow: 0 24px 60px -20px oklch(0 0 0 / 60%), var(--shadow-card);
   backdrop-filter: blur(28px) saturate(150%);
@@ -2459,3 +2459,15 @@ nav a { transition: background .25s, color .25s, border-color .25s; }
 .workspace-chat-popup > section > div { min-height: 380px; flex: 1; }
 .workspace-chat-popup > section > div > div:nth-child(2) { max-height: 270px; }
 .workspace-chat-popup form { padding: 12px; }
+
+/* Reading and editing surfaces stay opaque over the glass page theme. */
+.solvik :is([role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [data-radix-popper-content-wrapper] > *, .fixed.inset-0 > :is(.bg-card, .bg-white, .glass, [class*="rounded"]):not(.fixed)) {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.solvik :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]), textarea, select, button[role="combobox"]) {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+}

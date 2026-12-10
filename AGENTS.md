@@ -34,3 +34,4 @@ use the editor.
 - Keep the source compiler compatibility settings with strict mode enabled, because the imported suite predates the template’s additional optional/indexed access checks.
 - The imported suite is browser-local and has no real authentication; do not treat prototype roles or examples as secure access boundaries.
 - Reuse the Workspace Chats view and storage key in its floating window so messages remain available in the full page.
+- Keep editing fields and popup surfaces opaque through shared semantic theme tokens; glass page backgrounds must not reduce their readability.

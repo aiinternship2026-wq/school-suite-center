@@ -8,3 +8,4 @@
 - [ ] Publish after user review.
 
 - [x] Workspace button: single-click floating chat, double-click full page; verified shared messages and phone sizing.
+- [x] Fix transparent form fields and popup surfaces; verified chat in dark/light modes and an admission form on desktop/phone.
