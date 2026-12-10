@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Imported application
+- Preserve the target TanStack runtime and pinned routing packages when importing modules, to retain hosting compatibility.
+- Keep the source compiler compatibility settings with strict mode enabled, because the imported suite predates the template’s additional optional/indexed access checks.
+- The imported suite is browser-local and has no real authentication; do not treat prototype roles or examples as secure access boundaries.

@@ -1,0 +1,8 @@
+# Migration roadmap
+
+- [x] Inspect source and record capabilities.
+- [x] Import all school modules and preserve the source design.
+- [x] Verify assets, main routes, mobile layouts, and a saved agent; run all 280 tests.
+- [ ] Full production verification: 22 source test failures remain; PDF/OCR needs a real statement for end-to-end checking.
+- [ ] Import existing browser-saved records; awaiting source export.
+- [ ] Publish after user review.

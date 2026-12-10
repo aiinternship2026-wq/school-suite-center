@@ -1,0 +1,104 @@
+{
+  "source": "code-archive",
+  "artifact": "school-operations-compass-main.zip",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "TanStack Start school suite with 86 route files",
+      "outcome": "Imported all 86 route files and complete source modules; 12 principal pages verified in browser",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schema",
+      "source": "No database schema; browser-only storage adapters",
+      "outcome": "Preserve existing local behavior; no production database detected",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "records",
+      "source": "Demo rows in code; no export of browser-saved records",
+      "outcome": "Preserve examples; existing user records absent",
+      "status": "pending",
+      "next_action": "Provide JSON or CSV export from the original app"
+    },
+    {
+      "capability": "auth_identities",
+      "source": "No real authentication or identity export",
+      "outcome": "No working sign-in system detected",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "authorization",
+      "source": "No authenticated access boundaries",
+      "outcome": "Preserve source behavior; not suitable for private shared deployment",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "Logos and sample student documents",
+      "outcome": "Recovered original logos, stored new project asset pointers, and retained sample documents and favicon",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "external_providers",
+      "source": "Browser OCR, spreadsheet/PDF tools, email and WhatsApp links",
+      "outcome": "Preserved browser document tools and outbound links; PDF extraction tests have 6 failures including a test-runner module denial",
+      "status": "pending",
+      "next_action": "Verify PDF/OCR extraction with a representative real bank statement; no provider keys required"
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "No API routes",
+      "outcome": "None detected",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "callbacks",
+      "source": "No OAuth callbacks",
+      "outcome": "None detected",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "webhooks",
+      "source": "No webhook handlers",
+      "outcome": "None detected",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schedules",
+      "source": "No cron jobs; in-app class scheduling",
+      "outcome": "Academic scheduling tests pass; one pre-existing administration calendar test fails",
+      "status": "pending",
+      "next_action": "Resolve original calendar behavior/test mismatch before full production sign-off"
+    },
+    {
+      "capability": "secrets",
+      "source": "Two optional non-secret VITE configuration values",
+      "outcome": "No private credentials required",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "cutover",
+      "source": "No published domain or external callers",
+      "outcome": "Publishing not performed",
+      "status": "pending",
+      "next_action": "Publish after review"
+    },
+    {
+      "capability": "verification",
+      "source": "Target preview and source tests",
+      "outcome": "Build OK; 12 main pages load without browser errors; logo renders; four mobile pages fit width; new agent saved and read back after reload; test data removed. Existing suite: 258 passed, 22 failed across 7 files.",
+      "status": "pending",
+      "next_action": "Resolve 22 source test failures; detailed categories in verification.md"
+    }
+  ]
+}
