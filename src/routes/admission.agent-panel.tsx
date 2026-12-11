@@ -9,6 +9,7 @@ import { AgentFeesPanel } from "@/components/sales/agent-panel/agent-fees";
 import { AgentConcessionPanel } from "@/components/sales/agent-panel/agent-concession";
 import { AgentPanelRow } from "@/components/sales/agent-panel/agent-summary";
 import { FollowUpBoard } from "@/components/sales/follow-up/follow-up-board";
+import { agentPanelData } from "@/components/sales/agent-panel/demo-data";
 
 export const Route = createFileRoute("/admission/agent-panel")({
   head: pageHead(
@@ -27,7 +28,8 @@ const TABS = [
 type TabKey = (typeof TABS)[number]["key"];
 
 function AgentPanelPage() {
-  const { agents, leads } = useSales();
+  const sales = useSales();
+  const { agents, leads } = useMemo(() => agentPanelData(sales.agents, sales.leads), [sales.agents, sales.leads]);
   const [picked, setPicked] = useState("");
   const [tab, setTab] = useState<TabKey>("fees");
 
@@ -72,6 +74,7 @@ function AgentPanelPage() {
                 <th className="px-3 py-3 text-center font-medium">Concessions</th>
                 <th className="px-3 py-3 text-right font-medium">Waived</th>
                 <th className="px-5 py-3 text-center font-medium">Follow ups</th>
+                <th className="px-5 py-3 text-left font-medium">Admission form</th>
               </tr>
             </thead>
             <tbody>

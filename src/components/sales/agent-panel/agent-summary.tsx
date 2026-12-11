@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import type { AgentPayment } from "./agent-fees";
 import type { AgentConcession } from "./agent-concession";
 import type { Enquiry } from "../follow-up/follow-up-board";
+import { AdmissionFormLink } from "./admission-form-link";
 
 const money = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
@@ -78,7 +79,7 @@ export function AgentPanelRow({
           <div className="min-w-0">
             <div className="truncate font-medium">{agent.name}</div>
             <div className="text-[11px] text-muted-foreground">
-              {agent.team} · {agent.id}
+              {agent.team} · {agent.id}{agent.id.startsWith("DEMO-") ? " · Demo" : ""}
             </div>
           </div>
         </div>
@@ -107,6 +108,7 @@ export function AgentPanelRow({
           {s.followUpsOpen} open
         </span>
       </td>
+      <td className="px-5 py-3"><AdmissionFormLink agentName={agent.name} /></td>
     </tr>
   );
 }

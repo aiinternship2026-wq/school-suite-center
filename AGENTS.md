@@ -36,3 +36,4 @@ use the editor.
 - Reuse the Workspace Chats view and storage key in its floating window so messages remain available in the full page.
 - Keep editing fields and popup surfaces opaque through shared semantic theme tokens; glass page backgrounds must not reduce their readability.
 - Reuse AgentConcessionPanel in agent detail, portal and panel views so each agent's existing concession records stay consistent across entry points.
+- Fill Agent Panel demo rows in presentation data without overwriting stored agents; admission form sharing must target the standalone application page, not an agent portal.
