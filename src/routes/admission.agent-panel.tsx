@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { pageHead } from "@/lib/page-head";
 import { useSales } from "@/lib/sales-store";
 import { Section } from "@/components/ui/page";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { AgentFeesPanel } from "@/components/sales/agent-panel/agent-fees";
 import { AgentConcessionPanel } from "@/components/sales/agent-panel/agent-concession";
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/admission/agent-panel")({
 
 const TABS = [
   { key: "fees", label: "Fees" },
-  { key: "concession", label: "Concession" },
+  { key: "concession", label: "Fees Concession" },
   { key: "followup", label: "Follow Up" },
 ] as const;
 
@@ -103,8 +104,10 @@ function AgentPanelPage() {
           </div>
           <div className="flex gap-1 rounded-lg border bg-background p-1">
             {TABS.map((t) => (
-              <button
+              <Button
                 key={t.key}
+                variant="ghost"
+                aria-pressed={tab === t.key}
                 onClick={() => setTab(t.key)}
                 className={cn(
                   "rounded-md px-3 py-1.5 text-xs font-semibold transition",
@@ -114,14 +117,14 @@ function AgentPanelPage() {
                 )}
               >
                 {t.label}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
       </div>
 
       {tab === "fees" && <AgentFeesPanel agent={agent} leads={agentLeads} />}
-      {tab === "concession" && <AgentConcessionPanel agent={agent} leads={agentLeads} />}
+      {tab === "concession" && <AgentConcessionPanel key={agent.id} agent={agent} leads={agentLeads} />}
       {tab === "followup" && <FollowUpBoard agent={agent} leads={agentLeads} />}
     </div>
   );

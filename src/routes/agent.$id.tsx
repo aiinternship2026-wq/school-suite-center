@@ -3,10 +3,12 @@ import { useState } from "react";
 import {
   Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
-import { Mail, Phone, Star, ClipboardList, LayoutDashboard, Users, Trophy, TrendingUp } from "lucide-react";
+import { Mail, Phone, Star, ClipboardList, LayoutDashboard, Users, Trophy, TrendingUp, GraduationCap } from "lucide-react";
 import { Section, StatCard } from "@/components/ui/page";
+import { Button } from "@/components/ui/button";
 import { useSales, agentStats } from "@/lib/sales-store";
 import { FollowUpBoard } from "@/components/sales/follow-up/follow-up-board";
+import { AgentConcessionPanel } from "@/components/sales/agent-panel/agent-concession";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/agent/$id")({
@@ -15,9 +17,9 @@ export const Route = createFileRoute("/agent/$id")({
     return {
       meta: [
         { title: `Agent Dashboard (${name})` },
-        { name: "description", content: "Agent portal: personal dashboard, follow-up board with candidate enquiry details and the student follow-up form." },
+        { name: "description", content: "Admission agent portal with a personal dashboard, fee concession requests and student follow-ups." },
         { property: "og:title", content: "Agent Dashboard" },
-        { property: "og:description", content: "Agent portal: dashboard, follow-up board and enquiry forms." },
+        { property: "og:description", content: "Admission agent portal with a personal dashboard, fee concession requests and student follow-ups." },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary" },
       ],
@@ -29,7 +31,7 @@ export const Route = createFileRoute("/agent/$id")({
 function AgentPortal() {
   const { id } = useParams({ from: "/agent/$id" });
   const state = useSales();
-  const [tab, setTab] = useState<"dashboard" | "followup">("dashboard");
+  const [tab, setTab] = useState<"dashboard" | "concession" | "followup">("dashboard");
   const agent = state.agents.find((a) => a.id === id);
 
   if (!agent) {
@@ -78,17 +80,19 @@ function AgentPortal() {
           </div>
         </div>
 
-        <div className="flex gap-1 border-b">
-          {([["dashboard", "Agent Dashboard", LayoutDashboard], ["followup", "Follow Up", ClipboardList]] as const).map(([k, l, Icon]) => (
-            <button key={k} onClick={() => setTab(k)}
-              className={cn("inline-flex items-center gap-1.5 -mb-px border-b-2 px-4 py-2 text-sm font-semibold transition",
+        <div className="flex flex-wrap gap-1 border-b">
+          {([["dashboard", "Agent Dashboard", LayoutDashboard], ["concession", "Fees Concession", GraduationCap], ["followup", "Follow Up", ClipboardList]] as const).map(([k, l, Icon]) => (
+            <Button key={k} variant="ghost" onClick={() => setTab(k)} aria-pressed={tab === k}
+              className={cn("inline-flex items-center gap-1.5 -mb-px rounded-none border-b-2 px-4 py-2 text-sm font-semibold transition",
                 tab === k ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground")}>
               <Icon className="size-4" /> {l}
-            </button>
+            </Button>
           ))}
         </div>
 
-        {tab === "followup" ? (
+        {tab === "concession" ? (
+          <AgentConcessionPanel key={agent.id} agent={agent} leads={leads} />
+        ) : tab === "followup" ? (
           <FollowUpBoard agent={agent} leads={leads} />
         ) : (
           <>

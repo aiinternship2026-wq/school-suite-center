@@ -9,3 +9,4 @@
 
 - [x] Workspace button: single-click floating chat, double-click full page; verified shared messages and phone sizing.
 - [x] Fix transparent form fields and popup surfaces; verified chat in dark/light modes and an admission form on desktop/phone.
+- [x] Add Fees Concession inside the Admission Agent Portal; verified saving, reload, shared requests in agent detail/panel, separate agents, and phone layout. Existing concession tests: 24 passed; one known unrelated document rejection failure remains.
