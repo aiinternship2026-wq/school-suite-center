@@ -23,7 +23,6 @@ const TABS: {
     | "/admission"
     | "/admission/agents"
     | "/admission/agent-panel"
-    | "/admission/fee-concession"
     | "/admission/call-center";
   label: string;
   exact?: boolean;
@@ -32,7 +31,6 @@ const TABS: {
   { to: "/admission/agents", label: "Agents" },
   { to: "/admission/agent-panel", label: "Agent Panel" },
   { to: "/admission/call-center", label: "Call Center" },
-  { to: "/admission/fee-concession", label: "Fee Concession" },
 ];
 
 function AdmissionLayout() {
