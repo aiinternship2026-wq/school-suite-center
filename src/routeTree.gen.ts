@@ -73,6 +73,7 @@ import { Route as FinanceReportsRouteImport } from './routes/finance.reports'
 import { Route as FinanceSettingsRouteImport } from './routes/finance.settings'
 import { Route as FinanceSettlementsRouteImport } from './routes/finance.settlements'
 import { Route as FinanceTransactionsRouteImport } from './routes/finance.transactions'
+import { Route as SkillAiApplyRouteImport } from './routes/skill-ai.apply'
 import { Route as WorkspaceIndexRouteImport } from './routes/workspace.index'
 import { Route as WorkspaceChatsRouteImport } from './routes/workspace.chats'
 import { Route as WorkspaceCommunityRouteImport } from './routes/workspace.community'
@@ -413,6 +414,11 @@ const FinanceTransactionsRoute = FinanceTransactionsRouteImport.update({
   path: '/transactions',
   getParentRoute: () => FinanceRoute,
 } as any)
+const SkillAiApplyRoute = SkillAiApplyRouteImport.update({
+  id: '/skill-ai/apply',
+  path: '/skill-ai/apply',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkspaceIndexRoute = WorkspaceIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -570,6 +576,7 @@ export interface FileRoutesByFullPath {
   '/finance/settings': typeof FinanceSettingsRoute
   '/finance/settlements': typeof FinanceSettlementsRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
+  '/skill-ai/apply': typeof SkillAiApplyRoute
   '/workspace/chats': typeof WorkspaceChatsRoute
   '/workspace/community': typeof WorkspaceCommunityRoute
   '/workspace/meetings': typeof WorkspaceMeetingsRoute
@@ -644,6 +651,7 @@ export interface FileRoutesByTo {
   '/finance/settings': typeof FinanceSettingsRoute
   '/finance/settlements': typeof FinanceSettlementsRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
+  '/skill-ai/apply': typeof SkillAiApplyRoute
   '/workspace/chats': typeof WorkspaceChatsRoute
   '/workspace/community': typeof WorkspaceCommunityRoute
   '/workspace/meetings': typeof WorkspaceMeetingsRoute
@@ -729,6 +737,7 @@ export interface FileRoutesById {
   '/finance/settings': typeof FinanceSettingsRoute
   '/finance/settlements': typeof FinanceSettlementsRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
+  '/skill-ai/apply': typeof SkillAiApplyRoute
   '/workspace/chats': typeof WorkspaceChatsRoute
   '/workspace/community': typeof WorkspaceCommunityRoute
   '/workspace/meetings': typeof WorkspaceMeetingsRoute
@@ -815,6 +824,7 @@ export interface FileRouteTypes {
     | '/finance/settings'
     | '/finance/settlements'
     | '/finance/transactions'
+    | '/skill-ai/apply'
     | '/workspace/chats'
     | '/workspace/community'
     | '/workspace/meetings'
@@ -889,6 +899,7 @@ export interface FileRouteTypes {
     | '/finance/settings'
     | '/finance/settlements'
     | '/finance/transactions'
+    | '/skill-ai/apply'
     | '/workspace/chats'
     | '/workspace/community'
     | '/workspace/meetings'
@@ -973,6 +984,7 @@ export interface FileRouteTypes {
     | '/finance/settings'
     | '/finance/settlements'
     | '/finance/transactions'
+    | '/skill-ai/apply'
     | '/workspace/chats'
     | '/workspace/community'
     | '/workspace/meetings'
@@ -1011,6 +1023,7 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   WorkspaceRoute: typeof WorkspaceRouteWithChildren
   AgentIdRoute: typeof AgentIdRoute
+  SkillAiApplyRoute: typeof SkillAiApplyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1463,6 +1476,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FinanceTransactionsRouteImport
       parentRoute: typeof FinanceRoute
     }
+    '/skill-ai/apply': {
+      id: '/skill-ai/apply'
+      path: '/skill-ai/apply'
+      fullPath: '/skill-ai/apply'
+      preLoaderRoute: typeof SkillAiApplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/workspace/': {
       id: '/workspace/'
       path: '/'
@@ -1842,6 +1862,7 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   WorkspaceRoute: WorkspaceRouteWithChildren,
   AgentIdRoute: AgentIdRoute,
+  SkillAiApplyRoute: SkillAiApplyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
